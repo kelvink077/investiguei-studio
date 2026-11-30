@@ -1,39 +1,135 @@
 <!doctype html>
-<html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Investiguei cria sites, identidades visuais e estratégias de SEO, posicionamento e tráfego pago."><title>Investiguei — Sites e marketing</title>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10131c">
+<meta name="description" content="A Investiguei cria sites, identidades visuais e estratégias de SEO, posicionamento e tráfego pago.">
+<title>Investiguei | Sites, design e marketing</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#141615;color:#f5f4ec;font:17px/1.5 'Instrument Sans',Arial,sans-serif}html{scroll-behavior:smooth}a{color:inherit;text-decoration:none}header,section,footer{padding-inline:6vw}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:24px}header{height:78px;border-bottom:1px solid #393d38}.logo{font-size:28px;letter-spacing:-2px;font-weight:800}.logo i,.accent{color:#d2ff62}nav{font-size:15px}.button{display:inline-block;background:#d2ff62;color:#151715;border-radius:40px;padding:13px 24px;font-weight:650}a:hover,summary:hover{text-decoration:underline;text-underline-offset:5px}.hero{position:relative;isolation:isolate;overflow:hidden;min-height:580px;display:grid;align-content:center;padding-block:74px}.hero canvas{position:absolute;right:0;top:0;width:50%;height:100%;z-index:-1}.eyebrow,small{font:13px/1.5 monospace;letter-spacing:.09em;text-transform:uppercase}.hero h1{font-size:clamp(55px,7.8vw,132px);letter-spacing:-.078em;line-height:.94;margin:32px 0}.hero p{max-width:460px;color:#c7cbc4;margin:0 0 28px}.hero .button{justify-self:start}.work{background:#f1f0e9;color:#171917;padding-block:68px}.row{align-items:baseline}h2{font-size:clamp(40px,5.5vw,85px);letter-spacing:-.065em;line-height:1;margin:0 0 32px}.project{position:sticky;top:18px;border-radius:14px;overflow:hidden;margin:20px 0;background:#fff;box-shadow:0 6px 22px #0002}.art{height:clamp(220px,28vw,450px);display:grid;place-content:center;position:relative;isolation:isolate;overflow:hidden;color:#fbefdf}.art:before{content:'';position:absolute;inset:-15%;z-index:-1;transform:translateY(var(--shift,0px))}.terra:before{background:repeating-radial-gradient(ellipse at 72% 120%,#592813 0 16px,#b66a44 17px 31px,#dfab78 32px 34px)}.onda:before{background:repeating-linear-gradient(128deg,#231595 0 22px,#543be5 24px 54px,#8c84ff 55px 57px)}.art strong{font:italic clamp(65px,10vw,158px)/1 Georgia;letter-spacing:-.08em}.onda strong{font-family:Arial;font-weight:900}.project details{padding:19px 25px}summary{cursor:pointer;font-weight:650}.services,footer{padding-block:75px}.services details{border-top:1px solid #474c43;padding:20px 0}.services summary{font-size:clamp(22px,2.7vw,42px);letter-spacing:-.05em}.services p{color:#ccd1c8}footer{background:#d2ff62;color:#171917}textarea,input,select,button{font:inherit}form{max-width:660px;display:grid;gap:13px}label{display:grid;gap:4px}input,select,textarea{width:100%;padding:10px;border:1px solid #929e76;border-radius:6px;background:#f7ffe5}button{justify-self:start;background:#171917;color:white;padding:13px 22px;border:0;border-radius:28px;cursor:pointer}@media(max-width:700px){header{gap:10px}nav{gap:12px}nav a:last-child{display:none}.hero{min-height:640px;align-content:start;padding-top:45px}.hero canvas{top:auto;bottom:-35px;width:100%;height:280px}.hero h1{font-size:clamp(54px,10vw,72px)}.row{display:block}.project{position:relative;top:auto}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.project{position:relative;top:auto}}
+:root{--ink:#10131c;--paper:#f1f0e9;--mint:#bbffde;--muted:#b5bbc8;--line:#ffffff23}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}body{margin:0;background:var(--ink);color:#f8f8ff;font:17px/1.6 'Instrument Sans',Arial,sans-serif}
+a{color:inherit;text-decoration:none}a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid currentColor;outline-offset:5px}
+.wrap{width:min(1400px,89vw);margin-inline:auto}.skip{position:absolute;top:-80px;z-index:10;background:white;color:black;padding:10px}.skip:focus{top:0}
+header{position:sticky;top:0;z-index:9;background:#10131cee;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.bar,nav,.actions,.section-head,.caption{display:flex;align-items:center;justify-content:space-between;gap:22px}
+.bar{min-height:70px}nav{font-size:15px}.logo{font-size:27px;font-weight:800;letter-spacing:-.08em}.logo span,.accent{color:var(--mint)}
+.button{display:inline-block;border:1px solid currentColor;padding:11px 21px;border-radius:100px;font-weight:700;font-size:15px;transition:background .2s,color .2s}
+.button:hover,.primary{background:var(--mint);color:var(--ink);border-color:var(--mint)}.primary:hover{background:white;border-color:white}
+.progress{position:absolute;bottom:-1px;left:0;width:100%;height:2px;background:var(--mint);transform:scaleX(var(--progress,0));transform-origin:left}
+section,footer{scroll-margin-top:80px}.hero{position:relative;isolation:isolate;overflow:hidden;border-bottom:1px solid var(--line);background:radial-gradient(ellipse at 83% 42%,#202e69,transparent 56%),var(--ink)}
+.hero .wrap{display:grid;grid-template-columns:1.14fr 1fr;align-items:center;min-height:690px;padding-block:70px}
+.hero-copy{position:relative;z-index:2}.kicker{font:600 .78rem/1.4 ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase}
+h1,h2,h3,p{margin:0}h1,h2{line-height:.94;letter-spacing:-.075em}h1{font-size:clamp(54px,7.8vw,125px);margin:25px 0}
+h1 span{display:block}h2{font-size:clamp(44px,6.7vw,105px)}.hero p{max-width:480px;color:var(--muted);margin-bottom:29px}
+.actions{justify-content:flex-start;flex-wrap:wrap}.hero-art{position:relative;min-height:460px;perspective:850px;pointer-events:none}
+.hero-grid{position:absolute;inset:0;z-index:-1;background:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:72px 72px;mask-image:radial-gradient(ellipse at 80% 50%,#000,transparent 79%)}
+.prism{position:absolute;inset:0;transform-style:preserve-3d;transform:translateY(var(--hero-shift,0px)) rotateX(calc(11deg + var(--rx,0deg))) rotateY(calc(-22deg + var(--ry,0deg))) rotateZ(-17deg)}
+.pane{position:absolute;top:calc(12% + var(--i)*8%);left:calc(9% + var(--i)*10%);width:53%;height:60%;display:grid;place-items:center;border:1px solid #b2ceffb0;border-radius:17px;color:#dbfafd;background:linear-gradient(145deg,#7cf5ed4a,#5571ee44 45%,#92a6ff15);box-shadow:0 0 45px #7499ff45,inset 0 0 26px #a6d4ff30;transform:translateZ(calc(var(--i)*28px));font:clamp(20px,4vw,56px) ui-monospace,monospace}
+.pane::before{content:'';position:absolute;inset:9%;border:1px solid #d9e8ff45;border-radius:10px;background:repeating-linear-gradient(0deg,#c2f6ff14 0 1px,transparent 1px 9px)}
+.work{background:var(--paper);color:var(--ink);padding-block:90px}.section-head{align-items:end;margin-bottom:36px;flex-wrap:wrap}
+.project{margin-top:22px;border:1px solid #10131c30;border-radius:16px;overflow:hidden;background:white;position:sticky;top:90px;box-shadow:0 8px 22px #10131c20}
+.art{height:clamp(235px,37vw,480px);display:grid;place-items:center;position:relative;isolation:isolate;overflow:hidden}
+.art::before{content:'';position:absolute;inset:-17%;z-index:-1;transform:translateY(var(--shift,0px))}.terra::before{background:repeating-radial-gradient(ellipse at 68% 111%,#623c2f 0 20px,#ba805e 21px 41px,#deae83 42px 44px)}.onda::before{background:repeating-linear-gradient(132deg,#211e75 0 25px,#4645c4 26px 61px,#7e91ff 62px 64px)}
+.poster{width:clamp(245px,53%,620px);padding:16px 22px 25px;border:1px solid #ffffff7a;border-radius:12px;box-shadow:0 24px 55px #0006;transform:translateY(calc(var(--shift,0px)*-.45));color:white;background:#1d1722ee}.terra .poster{background:#3c231cee}.poster i{display:block;border-bottom:1px solid #ffffff50;padding-bottom:5px;font:14px monospace;letter-spacing:.27em}.poster strong{display:block;font:italic clamp(42px,7vw,106px)/1.06 Georgia;letter-spacing:-.08em;padding-top:21px}.onda strong{font-family:Arial;font-weight:900;color:var(--mint)}.poster small{display:block;margin-top:10px}
+.project details{padding:17px 22px}.project p{margin-top:10px;max-width:680px}
+summary{cursor:pointer;font-weight:700}summary:hover{text-decoration:underline;text-underline-offset:5px}
+.services{padding-block:96px}.services .section-head p{max-width:385px;color:var(--muted)}
+.service-grid{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.service{padding:clamp(21px,3.4vw,45px);border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:#151a28;transition:background .25s}
+.service:hover{background:#202c46}.service:first-child{grid-column:1/-1;background:linear-gradient(100deg,#233a4f,#20265a)}.service h3{font-size:clamp(23px,3.4vw,47px);letter-spacing:-.055em;line-height:1.1;margin-bottom:13px}.service p{color:#d7dce8;max-width:560px}
+footer{background:var(--mint);color:var(--ink);padding-block:80px}.contact{display:grid;grid-template-columns:1fr 1fr;gap:52px}.contact p{margin-top:18px}form{display:grid;gap:12px}label{display:grid;gap:4px;font-weight:600}input,textarea,select,button{font:inherit;color:inherit}input,textarea,select{width:100%;border:1px solid #244b42;border-radius:8px;padding:10px;background:#edfff6}button{justify-self:start;background:var(--ink);color:white;border:0;border-radius:100px;padding:12px 22px;cursor:pointer}
+.reveal{animation:appear .7s ease both}@keyframes appear{from{opacity:.4;transform:translateY(20px)}to{opacity:1;transform:none}}
+@media(max-width:760px){.bar{gap:10px}.logo{font-size:23px}nav{gap:12px;font-size:14px}nav .button{padding:6px 10px;font-size:14px}.hero .wrap{grid-template-columns:1fr;padding-block:55px 20px;min-height:auto}.hero-art{min-height:285px}.prism{inset:0 10%}.work,.services,footer{padding-block:60px}.project{position:relative;top:auto}.service-grid,.contact{grid-template-columns:1fr}.contact{gap:28px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{animation:none!important;transition:none!important}.project{position:relative;top:auto}}
 </style>
-<header><a class="logo" href="#">investiguei<i>.</i></a><nav><a href="#projetos">Projetos</a><a href="#servicos">Serviços</a><a href="#briefing">Briefing</a></nav></header>
-<main><section class="hero"><canvas aria-hidden="true"></canvas><span class="eyebrow">Estúdio de design e marketing</span><h1>Sua marca,<br>em <span class="accent">foco.</span></h1><p>Criamos sites e identidades visuais. Com SEO, posicionamento e mídia paga, aproximamos sua empresa de quem procura o que você oferece.</p><a class="button" href="#projetos">Explorar projetos</a></section>
-<section id="projetos" class="work"><div class="row"><h2>Projetos em foco</h2><small>Estudos demonstrativos</small></div>
-<article class="project"><div class="art terra"><strong>Terra Forma</strong></div><details><summary>Terra Forma · Identidade visual</summary><p>Estudo para um ateliê de cerâmica. As curvas remetem às marcas do torno, enquanto os tons de argila conectam o nome ao material das peças.</p></details></article>
-<article class="project"><div class="art onda"><strong>onda.fm</strong></div><details><summary>Onda FM · Direção de arte digital</summary><p>Conceito visual para uma rádio independente. As faixas diagonais dão ritmo à composição e a assinatura compacta funciona em telas de celular e capas de programas.</p></details></article></section>
-<section class="services" id="servicos"><h2>O que fazemos</h2><details><summary>Criação de sites</summary><p>Sites institucionais e landing pages com navegação pensada para levar o visitante da primeira impressão ao pedido de orçamento.</p></details>
-<details><summary>SEO</summary><p>Organizamos páginas, conteúdo e estrutura técnica a partir das buscas que seus clientes fazem.</p></details>
-<details><summary>Posicionamento de marketing</summary><p>Definimos público, diferenciais e mensagens para que sua oferta tenha uma direção clara em cada canal.</p></details>
-<details><summary>Identidade visual</summary><p>Desenhamos logotipo, paleta, tipografia e aplicações que mantêm a marca reconhecível do site às campanhas.</p></details>
-<details><summary>Gestão de tráfego pago</summary><p>Planejamos campanhas, testamos anúncios e acompanhamos o custo por contato para orientar o investimento.</p></details></section></main>
-<footer id="briefing"><h2>Vamos falar do<br>seu projeto?</h2><p>Prepare um briefing para compartilhar com a agência.</p><form><label>Empresa<input name="empresa" required></label><label>Serviço<select name="servico"><option>Criação de sites</option><option>SEO</option><option>Posicionamento de marketing</option><option>Identidade visual</option><option>Gestão de tráfego pago</option></select></label><label>O que você quer alcançar?<textarea required name="objetivo" rows="3"></textarea></label><button>Baixar meu briefing</button></form></footer>
+</head>
+<body>
+<a class="skip" href="#conteudo">Ir ao conteúdo</a>
+<header><div class="wrap bar"><a class="logo" href="#inicio">investiguei<span>.</span></a><nav aria-label="Navegação principal"><a href="#projetos">Projetos</a><a href="#servicos">Serviços</a><a class="button" href="#briefing">Briefing</a></nav></div><div class="progress" aria-hidden="true"></div></header>
+<main id="conteudo">
+<section class="hero" id="inicio"><div class="hero-grid" aria-hidden="true"></div><div class="wrap">
+<div class="hero-copy"><div class="kicker">Estúdio de design e marketing</div><h1>Sua marca, <span class="accent">em foco.</span></h1><p>Criamos sites e identidades visuais. Com SEO, posicionamento e tráfego pago, ajudamos sua empresa a ser encontrada e a gerar novas oportunidades.</p><div class="actions"><a class="button primary" href="#projetos">Ver projetos</a><a class="button" href="#briefing">Preparar briefing</a></div></div>
+<div class="hero-art" aria-hidden="true"><div class="prism"><span class="pane" style="--i:0">+</span><span class="pane" style="--i:1">+</span><span class="pane" style="--i:2">+</span><span class="pane" style="--i:3">[ i ]</span></div></div>
+</div></section>
+<section class="work" id="projetos"><div class="wrap"><div class="section-head"><h2>Projetos em foco</h2><span class="kicker">Estudos demonstrativos</span></div>
+<article class="project"><div class="art terra"><div class="poster"><i>● ● ●</i><strong>Terra Forma</strong><small>Ateliê de cerâmica</small></div></div><details><summary>Terra Forma · Identidade visual</summary><p>Estudo para um ateliê de cerâmica. As curvas remetem às marcas do torno e os tons de argila conectam a identidade ao material das peças.</p></details></article>
+<article class="project"><div class="art onda"><div class="poster"><i>● ● ●</i><strong>onda.fm</strong><small>Rádio independente</small></div></div><details><summary>Onda FM · Direção de arte digital</summary><p>Conceito visual para uma rádio independente. As diagonais dão ritmo à composição e a assinatura compacta se adapta às telas de celular e às capas de programas.</p></details></article>
+</div></section>
+<section class="services" id="servicos"><div class="wrap"><div class="section-head"><h2>O que fazemos</h2><p>Da estratégia de marca ao site e às campanhas, cada serviço pode ser contratado conforme a necessidade do projeto.</p></div><div class="service-grid">
+<article class="service"><h3>Criação de sites</h3><p>Sites institucionais e landing pages com navegação pensada para levar o visitante da primeira impressão ao pedido de orçamento.</p></article>
+<article class="service"><h3>SEO</h3><p>Organizamos páginas, conteúdo e estrutura técnica a partir das buscas dos seus clientes.</p></article>
+<article class="service"><h3>Posicionamento de marketing</h3><p>Definimos público, diferenciais e mensagens para orientar sua comunicação em cada canal.</p></article>
+<article class="service"><h3>Identidade visual</h3><p>Criamos logotipo, paleta, tipografia e aplicações para sua marca ser reconhecida do site às campanhas.</p></article>
+<article class="service"><h3>Gestão de tráfego pago</h3><p>Planejamos campanhas, testamos anúncios e acompanhamos o custo por contato para orientar o investimento.</p></article>
+</div></div></section>
+</main>
+<footer id="briefing"><div class="wrap contact"><div><h2>Vamos falar do seu projeto?</h2><p>Preencha e baixe um briefing para compartilhar com a agência.</p></div><form><label>Empresa<input name="Empresa" required maxlength="160"></label><label>Serviço<select name="Serviço"><option>Criação de sites</option><option>SEO</option><option>Posicionamento de marketing</option><option>Identidade visual</option><option>Gestão de tráfego pago</option></select></label><label>O que você quer alcançar?<textarea name="Objetivo" rows="4" maxlength="2500" required></textarea></label><button>Baixar meu briefing</button></form></div></footer>
 <script>
-const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d'),motion=matchMedia('(prefers-reduced-motion: reduce)');
-function draw(){
- const w=canvas.clientWidth,h=canvas.clientHeight,d=Math.min(devicePixelRatio,2);
- canvas.width=w*d;canvas.height=h*d;ctx.scale(d,d);ctx.translate(w*.53,h*.5);
- const step=motion.matches?0:Math.min(scrollY,650)*.00065;
- ctx.rotate(-.37+step);const r=Math.min(w*.39,h*.39);
- for(let i=0;i<74;i++){
-  const a=i/73*Math.PI*2;
-  ctx.beginPath();
-  for(let j=0;j<=150;j++){
-   const b=j/150*Math.PI*2,t=r*(.70+.32*Math.cos(b));
-   const x=t*Math.cos(a),y=t*Math.sin(a)*.52+r*.32*Math.sin(b)*.86;
-   if(j===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
-  }
-  ctx.strokeStyle='hsl('+ (79+Math.sin(a)*9)+' 88% '+(52+Math.sin(a)*17)+'%)';ctx.lineWidth=1.45;ctx.stroke();
- }
- document.querySelectorAll('.art').forEach(el=>el.style.setProperty('--shift',motion.matches?'0px':Math.max(-30,Math.min(30,el.getBoundingClientRect().top*.065))+'px'));
+const root = document.documentElement;
+const hero = document.querySelector('.hero');
+const prism = document.querySelector('.prism');
+const artwork = [...document.querySelectorAll('.art')];
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+function clamp(value, min, max) {
+  return Math.min(max, Math.max(min, value));
 }
-let queued=false;function update(){if(queued)return;queued=true;requestAnimationFrame(()=>{draw();queued=false})}
-draw();addEventListener('resize',update);addEventListener('scroll',update,{passive:true});motion.addEventListener('change',update);
-document.querySelector('form').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);const url=URL.createObjectURL(new Blob([['Briefing — Investiguei',...Array.from(f,([key,value])=>key+' — '+value)].join('\n\n')],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='briefing-investiguei.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500)};
-</script></html>
+let frame = 0;
+function updateScroll() {
+  frame = 0;
+  const scrollLimit = root.scrollHeight - innerHeight;
+  root.style.setProperty('--progress', scrollLimit > 0 ? clamp(scrollY / scrollLimit, 0, 1) : 0);
+  hero.style.setProperty('--hero-shift', (reduceMotion.matches ? 0 : clamp(scrollY * .15, 0, 100)) + 'px');
+  artwork.forEach(element => {
+    const position = element.getBoundingClientRect().top - innerHeight / 2;
+    element.style.setProperty('--shift', (reduceMotion.matches ? 0 : clamp(position * .12, -58, 58)) + 'px');
+  });
+}
+function requestScrollUpdate() {
+  if (!frame) frame = requestAnimationFrame(updateScroll);
+}
+addEventListener('scroll', requestScrollUpdate, {passive:true});
+addEventListener('resize', requestScrollUpdate);
+reduceMotion.addEventListener('change', () => {
+  prism.style.removeProperty('--rx');
+  prism.style.removeProperty('--ry');
+  requestScrollUpdate();
+});
+updateScroll();
+
+hero.addEventListener('pointermove', event => {
+  if (reduceMotion.matches || event.pointerType !== 'mouse') return;
+  const bounds = hero.getBoundingClientRect();
+  prism.style.setProperty('--rx', (0.5 - (event.clientY - bounds.top) / bounds.height) * 18 + 'deg');
+  prism.style.setProperty('--ry', ((event.clientX - bounds.left) / bounds.width - 0.5) * 24 + 'deg');
+});
+hero.addEventListener('pointerleave', () => {
+  prism.style.removeProperty('--rx');
+  prism.style.removeProperty('--ry');
+});
+
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => {
+    entries.filter(entry => entry.isIntersecting).forEach(entry => {
+      entry.target.classList.add('reveal');
+      observer.unobserve(entry.target);
+    });
+  }, {threshold:.18});
+  document.querySelectorAll('.section-head, .service').forEach(element => observer.observe(element));
+}
+
+document.querySelector('form').addEventListener('submit', event => {
+  event.preventDefault();
+  const fields = new FormData(event.currentTarget);
+  const briefing = ['Briefing — Investiguei', ...Array.from(fields, ([key, value]) => key + ' — ' + value)].join('\n\n');
+  const url = URL.createObjectURL(new Blob([briefing], {type:'text/plain;charset=utf-8'}));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'briefing-investiguei.txt';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1500);
+});
+</script>
+</body>
+</html>
