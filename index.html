@@ -37,20 +37,72 @@ footer{background:var(--blue);color:white;padding:clamp(55px,8vw,98px) 0 25px}.c
 @media(max-width:870px){.hero-grid,.story-grid,.section-heading,.contact{grid-template-columns:1fr}.hero-visual{height:370px}.story-grid{gap:18px}.stage{position:relative;top:auto;grid-row:2}.stage-canvas{min-height:215px}.chapters{grid-row:1;gap:0}.chapter{min-height:0;padding:23px 0}.section-heading{gap:12px}}
 @media(max-width:600px){.work-grid,.work-card.wide{grid-template-columns:1fr}.hero-visual{height:325px;padding:16px}.nav{min-height:62px;gap:9px}.brand{font-size:22px}nav{gap:8px;font-size:13px}.nav .button{padding:6px 8px;font-size:13px}.split-rule{gap:4px 13px}.chapter h3{font-size:1.8rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{animation:none!important;transition:none!important}}
+
+/* Scroll scenes are enhanced only when the browser can run them. */
+.hero-visual{perspective:900px;transform-style:flat}
+.hero-tiles{position:absolute;inset:0;pointer-events:none}
+.hero-tiles span{
+  position:absolute;width:39%;height:39%;border:1px solid #fff9;border-radius:16px;
+  background:linear-gradient(135deg,#f8f3ffae,#a294e980);box-shadow:inset 0 1px 8px #fff8;
+  opacity:var(--tile-alpha,.66)
+}
+.hero-tiles span:nth-child(1){left:8%;top:10%;transform:translate(calc(var(--spread,0px)*-1),calc(var(--spread,0px)*-1)) rotate(-17deg)}
+.hero-tiles span:nth-child(2){right:7%;top:11%;transform:translate(var(--spread,0px),calc(var(--spread,0px)*-1)) rotate(14deg)}
+.hero-tiles span:nth-child(3){left:11%;bottom:8%;transform:translate(calc(var(--spread,0px)*-1),var(--spread,0px)) rotate(14deg)}
+.hero-tiles span:nth-child(4){right:9%;bottom:9%;transform:translate(var(--spread,0px),var(--spread,0px)) rotate(-12deg)}
+.search-demo{transform:translateY(var(--hero-lift,0px)) rotateX(var(--hero-angle,0deg)) scale(var(--hero-scale,1));transform-origin:center 55%}
+.visual-label,.visual-foot{z-index:1}
+.hero-message{right:11px;bottom:0;transform:translate3d(var(--bubble-x,0px),var(--bubble-y,44px),0);opacity:var(--bubble-opacity,1);animation:none}
+.visual-progress{position:absolute;bottom:0;left:0;height:3px;width:100%;background:var(--blue);transform:scaleX(var(--hero-progress,0));transform-origin:left}
+.stage-panel:not([hidden]){animation:stage-in .55s cubic-bezier(.2,.8,.2,1) both}
+.stage-panel:not([hidden]) .chat{animation:stage-in .42s .10s cubic-bezier(.2,.8,.2,1) both}
+.stage-panel:not([hidden]) .chat:nth-of-type(2){animation-delay:.22s}
+.stage-panel:not([hidden]) .chat:nth-of-type(3){animation-delay:.34s}
+@keyframes stage-in{from{opacity:0;transform:translate(24px,12px) scale(.96)}to{opacity:1;transform:none}}
+.work-navigation{margin-top:16px}
+.work-controls{display:flex;gap:8px;flex-wrap:wrap}
+.work-controls button{background:white;border:1px solid var(--line);border-radius:5px;padding:5px 12px;font-size:14px}
+.work-controls button[aria-current="true"]{background:var(--blue);color:white;border-color:var(--blue)}
+.work-meter{height:3px;margin-top:12px;background:var(--line);border-radius:3px;overflow:hidden}
+.work-meter span{display:block;height:100%;background:var(--blue);transform-origin:left;transform:scaleX(var(--reel-progress,0))}
+@media(min-width:871px) and (min-height:680px) and (prefers-reduced-motion:no-preference){
+  .motion-ready .hero{height:calc(100svh - 70px + clamp(330px,57svh,580px));padding:0}
+  .motion-ready .hero-sticky{position:sticky;top:70px;min-height:calc(100svh - 70px);display:grid;align-items:center;padding:22px 0}
+  .motion-ready .hero-visual{height:clamp(340px,61svh,570px)}
+  .motion-ready .hero h1{font-size:clamp(2.85rem,min(5.75vw,11svh),6.2rem)}
+  .motion-ready .work{padding-block:76px 68px}
+  .motion-ready .work-reel{height:calc(var(--reel-height,600px) + var(--reel-distance,900px))}
+  .motion-ready .work-sticky{position:sticky;top:84px}
+  .motion-ready .work .section-heading{margin-bottom:16px}
+  .motion-ready .work h2{font-size:clamp(2.5rem,min(4.6vw,8svh),4.75rem)}
+  .motion-ready .work-clip{overflow:hidden;border-radius:10px}
+  .motion-ready .work-grid{display:flex;gap:18px;transform:translate3d(var(--reel-x,0px),0,0)}
+  .motion-ready .work-card,.motion-ready .work-card.wide{
+    flex:0 0 min(82%,980px);display:grid;grid-template-columns:minmax(0,1.46fr) minmax(0,1fr);
+    align-items:center;min-width:0
+  }
+  .motion-ready .work-card .art{height:clamp(245px,49svh,460px);min-height:0}
+  .motion-ready .work-navigation{display:block}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-tiles span{opacity:.47}
+}
+
 </style>
 </head>
 <body>
 <a class="skip" href="#conteudo">Ir ao conteúdo</a>
 <header><div class="wrap nav"><a class="brand" href="#inicio">investiguei<span>.</span></a><nav aria-label="Menu principal"><a href="#projetos">Projetos</a><a href="#servicos">Serviços</a><a class="button" href="#briefing">Briefing</a></nav></div><div class="progress" aria-hidden="true"></div></header>
 <main id="conteudo">
-<section id="inicio" class="hero"><div class="wrap">
+<section id="inicio" class="hero"><div class="hero-sticky"><div class="wrap">
 <div class="hero-grid">
 <div><p class="tag">Sites, sistemas e marketing</p><h1>O maior prejuízo acontece <em>antes da mensagem.</em></h1><p class="lede">Alguém na sua cidade procura o serviço que você oferece. Se outra empresa aparece e facilita o contato, ela recebe a mensagem que poderia ser sua.</p><div class="actions"><a class="button" href="#busca">Veja como isso acontece</a><a class="button alt" href="#briefing">Quero criar meu site</a></div></div>
 <div class="hero-visual" aria-label="Exemplo ilustrativo de uma busca local que gera um pedido de orçamento" role="img">
-<span class="visual-label">Exemplo de busca local</span><div class="search-demo"><div class="search-field"><span class="glass"></span>limpeza de sofá perto de mim</div><div class="result"><strong>Limpeza de estofados na sua região</strong><small>Veja como funciona e peça um orçamento.</small></div><div class="result ghost">Sua empresa poderia aparecer aqui.</div><div class="hero-message">WhatsApp · Posso pedir um orçamento?</div></div><span class="visual-foot">Pesquisa → contato</span>
+<div class="hero-tiles" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+<span class="visual-label">Exemplo de busca local</span><div class="search-demo"><div class="search-field"><span class="glass"></span>limpeza de sofá perto de mim</div><div class="result"><strong>Limpeza de estofados na sua região</strong><small>Veja como funciona e peça um orçamento.</small></div><div class="result ghost">Sua empresa poderia aparecer aqui.</div><div class="hero-message">WhatsApp · Posso pedir um orçamento?</div></div><span class="visual-foot">Pesquisa → contato</span><span class="visual-progress" aria-hidden="true"></span>
 </div></div>
 <div class="split-rule"><span>Criação de sites</span><span>Sistemas sob medida</span><span>SEO local</span><span>Posicionamento e identidade</span><span>Tráfego pago</span></div>
-</div></section>
+</div></div></section>
 <section id="busca" class="section story"><div class="wrap"><div class="section-heading"><h2>Você não vê o cliente <em>que perdeu hoje.</em></h2><p>É por isso que esse prejuízo passa despercebido. A decisão de contratar já estava acontecendo enquanto seu telefone continuava quieto.</p></div>
 <div class="story-grid"><div class="chapters">
 <article id="passo-1" class="chapter"><p class="tag">A busca</p><h3>O cliente precisa resolver algo hoje.</h3><p>Ele pega o celular, abre o Google e digita “limpeza de sofá perto de mim”. Já sabe o que precisa. Está decidindo quem chamar.</p></article>
@@ -66,12 +118,20 @@ footer{background:var(--blue);color:white;padding:clamp(55px,8vw,98px) 0 25px}.c
 </div>
 <p class="story-bottom"><strong>É aí que a Investiguei entra.</strong> Investigamos onde você perde contatos e criamos sites e sistemas que facilitam a descoberta, o orçamento e o atendimento.</p>
 </div></section>
-<section id="projetos" class="section work"><div class="wrap"><div class="section-heading"><h2>Veja como resolvemos na prática.</h2><p>Três projetos demonstrativos com problemas diferentes, do primeiro contato à organização dos pedidos.</p></div>
-<div class="work-grid">
+<section id="projetos" class="section work"><div class="wrap">
+<div class="work-reel"><div class="work-sticky">
+<div class="section-heading"><h2>Veja como resolvemos na prática.</h2><p>Três projetos demonstrativos, do primeiro contato à organização dos pedidos.</p></div>
+<div class="work-clip"><div class="work-grid" id="projetos-trilho">
 <article class="work-card"><div class="art terra" aria-hidden="true"><div class="mock"><div class="mock-top"><span>Terra Forma</span><span>Catálogo</span></div><strong class="mock-body">Cerâmica feita à mão.</strong></div></div><div class="work-info"><p class="tag">Site e identidade visual</p><h3>Terra Forma</h3><p>Um catálogo para apresentar as peças do ateliê e facilitar pedidos sob encomenda.</p></div></article>
 <article class="work-card"><div class="art onda" aria-hidden="true"><div class="mock"><div class="mock-top"><span>onda.fm</span><span>Ao vivo</span></div><strong class="mock-body">Outra frequência.</strong></div></div><div class="work-info"><p class="tag">Experiência digital</p><h3>Onda FM</h3><p>Uma página que destaca a transmissão e organiza a programação para quem acessa pelo celular.</p></div></article>
 <article class="work-card wide"><div class="art fluxo" aria-hidden="true"><div class="mock"><div class="mock-top"><span>Fluxo Local</span><span>Atendimento</span></div><strong class="mock-body">Pedidos em um só lugar</strong><div class="board"><span>Recebidos</span><span>Em andamento</span><span>Concluídos</span></div></div></div><div class="work-info"><p class="tag">Sistema sob medida</p><h3>Fluxo Local</h3><p>Um painel para reunir solicitações que antes ficavam espalhadas em conversas e acompanhar o andamento de cada uma.</p></div></article>
-</div></div></section>
+</div></div>
+<div class="work-navigation" hidden><div class="work-controls" aria-label="Navegar no portfólio">
+<button type="button" data-project="0" aria-current="true" aria-controls="projetos-trilho">Terra Forma</button>
+<button type="button" data-project="1" aria-controls="projetos-trilho">Onda FM</button>
+<button type="button" data-project="2" aria-controls="projetos-trilho">Fluxo Local</button>
+</div><div class="work-meter" aria-hidden="true"><span></span></div></div>
+</div></div></div></section>
 <section id="servicos" class="section services"><div class="wrap"><div class="section-heading"><h2>O que podemos criar para você</h2><p>Da primeira busca ao atendimento, cada serviço resolve uma etapa diferente.</p></div>
 <div class="service-list"><details name="servicos" open><summary>Criação de sites</summary><p>Sites institucionais e landing pages que deixam claro o que você faz, onde atende e como pedir um orçamento.</p></details>
 <details name="servicos"><summary>Sistemas sob medida</summary><p>Organizamos pedidos, atendimentos e tarefas repetitivas para a operação depender menos de planilhas e mensagens soltas.</p></details>
@@ -94,6 +154,108 @@ const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 let currentStep = 0;
 let storyScrolling = true;
 let frame = 0;
+
+
+const scrollScenes = matchMedia('(min-width:871px) and (min-height:680px) and (prefers-reduced-motion:no-preference)');
+const heroSection = document.querySelector('.hero');
+const reel = document.querySelector('.work-reel');
+const reelSticky = reel.querySelector('.work-sticky');
+const reelClip = reel.querySelector('.work-clip');
+const reelTrack = reel.querySelector('.work-grid');
+const reelCards = [...reel.querySelectorAll('.work-card')];
+const reelControls = [...reel.querySelectorAll('[data-project]')];
+const navigation = reel.querySelector('.work-navigation');
+let reelTravel = 0;
+let reelDistance = 0;
+let reelGeometry = [];
+let activeProject = 0;
+root.classList.add('motion-ready');
+
+function measureScenes() {
+  if (!scrollScenes.matches) {
+    navigation.hidden = true;
+    reel.style.removeProperty('--reel-height');
+    reel.style.removeProperty('--reel-distance');
+    reel.style.removeProperty('--reel-x');
+    return;
+  }
+  navigation.hidden = false;
+  reelTravel = Math.max(0, reelTrack.scrollWidth - reelClip.clientWidth);
+  reelDistance = Math.max(1, reelTravel * 1.05);
+  reelGeometry = reelCards.map(card => ({left:card.offsetLeft, width:card.offsetWidth}));
+  reel.style.setProperty('--reel-distance', reelDistance + 'px');
+  reel.style.setProperty('--reel-height', reelSticky.offsetHeight + 'px');
+}
+
+function setActiveProject(index) {
+  if (index === activeProject) return;
+  reelControls[activeProject].removeAttribute('aria-current');
+  reelControls[index].setAttribute('aria-current', 'true');
+  activeProject = index;
+}
+
+function animateScenes() {
+  if (!scrollScenes.matches) {
+    for (const property of ['--hero-angle', '--hero-scale', '--spread', '--tile-alpha', '--bubble-opacity', '--bubble-x', '--bubble-y', '--hero-progress']) {
+      hero.style.removeProperty(property);
+    }
+    if (!motion.matches) {
+      const box = hero.getBoundingClientRect();
+      const fraction = clamp((innerHeight * .82 - box.top) / Math.max(box.height * .73, 1), 0, 1);
+      hero.style.setProperty('--hero-angle', (12 - 12 * fraction) + 'deg');
+      hero.style.setProperty('--hero-scale', .93 + .07 * fraction);
+      hero.style.setProperty('--spread', (fraction * 46) + 'px');
+      hero.style.setProperty('--hero-progress', fraction);
+    }
+    return;
+  }
+
+  const distance = heroSection.offsetHeight - heroSection.firstElementChild.offsetHeight;
+  const raw = clamp((70 - heroSection.getBoundingClientRect().top) / Math.max(distance, 1), 0, 1);
+  const progress = raw * raw * (3 - 2 * raw);
+  const bubble = clamp((raw - .14) / .68, 0, 1);
+  hero.style.setProperty('--hero-progress', raw);
+  hero.style.setProperty('--hero-angle', (25 - 25 * progress) + 'deg');
+  hero.style.setProperty('--hero-scale', .86 + .22 * progress);
+  hero.style.setProperty('--spread', (progress * 102) + 'px');
+  hero.style.setProperty('--tile-alpha', .88 - .68 * progress);
+  hero.style.setProperty('--bubble-x', (1 - bubble) * 72 + 'px');
+  hero.style.setProperty('--bubble-y', (12 + 42 * bubble) + 'px');
+  hero.style.setProperty('--bubble-opacity', .14 + .86 * bubble);
+
+  const position = clamp((84 - reel.getBoundingClientRect().top) / reelDistance, 0, 1);
+  const shift = position * reelTravel;
+  reel.style.setProperty('--reel-progress', position);
+  reel.style.setProperty('--reel-x', -shift + 'px');
+
+  const focus = shift + reelClip.clientWidth / 2;
+  const index = reelGeometry.reduce((best, card, i) =>
+    Math.abs(card.left + card.width / 2 - focus) <
+    Math.abs(reelGeometry[best].left + reelGeometry[best].width / 2 - focus) ? i : best, 0);
+  setActiveProject(index);
+}
+
+reelControls.forEach((button, index) => {
+  button.addEventListener('click', () => {
+    if (!scrollScenes.matches || !reelTravel) return;
+    const card = reelGeometry[index];
+    const target = index === reelControls.length - 1 ? reelTravel : Math.min(card.left, reelTravel);
+    window.scrollTo({top:scrollY + reel.getBoundingClientRect().top - 84 + target / reelTravel * reelDistance, behavior:'smooth'});
+  });
+});
+
+addEventListener('resize', measureScenes);
+scrollScenes.addEventListener('change', () => {
+  measureScenes();
+  scheduleScroll();
+});
+if ('ResizeObserver' in window) {
+  new ResizeObserver(() => {
+    measureScenes();
+    scheduleScroll();
+  }).observe(reelSticky);
+}
+measureScenes();
 
 function setStep(index) {
   if (currentStep === index) return;
@@ -127,10 +289,11 @@ function renderScroll() {
   const middle = innerHeight / 2;
   const offsets = artwork.map(element => element.getBoundingClientRect().top - middle);
   root.style.setProperty('--reading', limit > 0 ? clamp(scrollY / limit, 0, 1) : 0);
-  hero.style.setProperty('--hero-lift', (motion.matches ? 0 : clamp(scrollY * .08, 0, 34)) + 'px');
+  hero.style.setProperty('--hero-lift', (motion.matches ? 0 : scrollScenes.matches ? -clamp(scrollY * .07, 0, 32) : clamp(scrollY * .12, 0, 38)) + 'px');
   artwork.forEach((element, index) => {
     element.style.setProperty('--offset', (motion.matches ? 0 : clamp(offsets[index] * .14, -54, 54)) + 'px');
   });
+  animateScenes();
   if (desktopStory.matches && storyScrolling) {
     const active = chapters.reduce((best, element, index) => {
       const bounds = element.getBoundingClientRect();
